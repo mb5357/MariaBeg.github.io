@@ -5,6 +5,8 @@ navbar:
   right:
     - text: "About"
       href: about.html
+    - text: "Instacart Flexdashboard"
+      href: dashboard.html
     - icon: fa-envelope fa-lg
       href: mailto:<beg.maria@gmail.com>
     - icon: fa-github fa-lg

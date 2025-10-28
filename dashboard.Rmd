@@ -1,0 +1,78 @@
+---
+title: "Dashboard"
+output: 
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: fill
+    source: embed
+---
+
+```{r setup, include=FALSE}
+library(flexdashboard)
+library(tidyverse)
+library(p8105.datasets)
+library(plotly)
+data("instacart")
+```
+
+
+
+```{r, message=FALSE}
+
+aisle_counts <- instacart |>
+  count(aisle, 
+        name = "orders", sort = TRUE)
+
+total_aisles <- nrow(aisle_counts) 
+
+top10_aisles <- aisle_counts |>
+  slice_head(n = 10) |>
+  mutate(total_aisles = total_aisles) |>
+  relocate(total_aisles, .before = aisle)
+
+```
+
+
+Column {data-width=650}
+-----------------------------------------------------------------------
+
+### Chart A
+
+```{r}
+
+top10_aisles |>
+  mutate(aisle = reorder(aisle, orders)) |>
+  
+  ggplot(aes(x = orders, y = aisle)) +
+  
+  geom_col(fill = "steelblue") +
+  labs(
+    title = "Top 10 Aisles by Number of Orders",
+    x = "Number of Orders",
+    y = "Aisle"
+  ) +
+  theme_bw()
+
+```
+
+Column {data-width=350}
+-----------------------------------------------------------------------
+
+### Chart B
+
+```{r}
+
+
+
+
+
+```
+
+### Chart C
+
+```{r}
+
+
+
+
+```

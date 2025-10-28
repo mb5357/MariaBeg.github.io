@@ -21,6 +21,8 @@ If you wanna know more about me or check out some of my work, tinker around the 
 
 [About me](about.html)
 
+[Flexdashboard](dashboard.html)
+
 [Github](http://github.com/mb5357/)
 
 [Linkedin](https://www.linkedin.com/in/maria-beg-0661051a0/)
