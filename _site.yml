@@ -1,0 +1,16 @@
+name: "Yay internet!"
+output_dir: "."
+navbar:
+  title: "Home"
+  right:
+    - text: "About"
+      href: about.html
+    - icon: fa-envelope fa-lg
+      href: mailto:<beg.maria@gmail.com>
+    - icon: fa-github fa-lg
+      href: http://github.com/mb5357/
+    - icon: fa-linkedin
+      href: https://www.linkedin.com/in/maria-beg-0661051a0/
+output:
+  html_document:
+      theme: flatly
