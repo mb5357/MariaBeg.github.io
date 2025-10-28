@@ -1,7 +1,26 @@
 ---
-title: "Maria Beg!"
+title: "Welcome!"
+output: 
+  html_document:
+    toc: true
+    toc_float: true
 ---
 
-### I have a webpage!
+### Hi!
 
-And I can put all kinds of stuff on it!
+I'm Maria and welcome to my first website!
+ 
+![](https://media1.tenor.com/m/SpXWQo0Mq7EAAAAd/welcome-michael-scott.gif)
+
+### Who am I?
+
+I'm a second-year MPH student and this is a cool way of showing what I learned in my Data Science class. 
+
+If you wanna know more about me or check out some of my work, tinker around the website and you'll find out! 
+
+
+[About me](about.html)
+
+[Github](http://github.com/mb5357/)
+
+[Linkedin](https://www.linkedin.com/in/maria-beg-0661051a0/)

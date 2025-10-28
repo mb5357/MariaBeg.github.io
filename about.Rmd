@@ -1,5 +1,40 @@
----
-title: "About Me"
----
 
+**EDUCATION**
+
+- MPH, *Columbia University Mailman School of Public Health*
+
+- MBA, *Aligarh Muslim University*
+
+
+
+**EXPERIENCE**
+
+- Program Evaluation and Strategy Associate, *Active Plus Inc.* 
+
+- Research Assistant, *Dept. of Social Work*
+
+- Market Development Associate, *Business Standard*
+
+- Data Analytics Intern, *KPMG Australia*
+
+- Project Management Intern, *Australasian Society for HIV, Viral Hepatitis and Sexual Health Medicine*
+
+
+
+**TECHNICAL SKILLS**
+
+R | SAS | Power BI | Tableau | Microsoft Office Suite | Qualtrics | Data Cleaning & Visualization
+
+
+
+**CERTIFICATIONS**
+
+*Stanford University School of Medicine* – AMA PRA Category 1 Credits
+
+- Prescription Drug Misuse and Addiction: Compassionate Care for a Complex Problem 
+- Screening and Assessing Depression in Primary Care Settings: Clinical and Ethical Considerations 
+- Dementia and Diversity in Primary Care: A Primer – Guidelines, Ethnic Differences and Assessment  
+- E-cigarettes: Harmful or Harm-Reducing? 
+- Anti-Doping Education for the Health Professional 
+- Practical Tips to Improve Asian American Participation in Cancer Clinical Trials 
 
