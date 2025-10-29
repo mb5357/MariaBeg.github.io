@@ -12,12 +12,33 @@ library(flexdashboard)
 library(tidyverse)
 library(p8105.datasets)
 library(plotly)
+library(viridis)
 data("instacart")
 ```
 
 
 
 ```{r, message=FALSE}
+
+
+orders_unique <- instacart |>
+  distinct(order_id, order_dow, order_hour_of_day)
+
+weekday_names <- c(
+  "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+)
+
+orders_unique <- orders_unique |>
+  mutate(weekday = factor(weekday_names[order_dow + 1], 
+                          levels = weekday_names))
+
+
+
+orders_heat <- orders_unique |>
+  group_by(weekday, order_hour_of_day) |>
+  summarise(total_orders = n(), .groups = "drop")
+
+
 
 aisle_counts <- instacart |>
   count(aisle, 
@@ -27,52 +48,85 @@ total_aisles <- nrow(aisle_counts)
 
 top10_aisles <- aisle_counts |>
   slice_head(n = 10) |>
+  
   mutate(total_aisles = total_aisles) |>
   relocate(total_aisles, .before = aisle)
 
+
 ```
+
 
 
 Column {data-width=650}
 -----------------------------------------------------------------------
 
-### Chart A
+
+### Heatmap of Orders by Hour and Day
+
+```{r}
+
+ggplot(orders_heat, aes(x = order_hour_of_day, 
+                        y = weekday, 
+                        fill = total_orders)) +
+  
+  geom_tile(color = "white") +
+  scale_fill_viridis_c(option = "cividis") +
+  
+  labs(
+    x = "Hour of Day",
+    y = "Day of Week",
+    fill = "Orders"
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    legend.key.width = unit(2, "cm"),
+  )
+
+```
+
+
+Column {data-width=350}
+-----------------------------------------------------------------------
+
+### Distribution of Order Times by Day of Week
+
+
+```{r}
+
+ggplot(orders_unique, aes(x = weekday, 
+                          y = order_hour_of_day, 
+                          fill = weekday)) +
+  geom_boxplot() +  
+  scale_fill_viridis_d(option = "cividis") +   
+  labs(
+    title = "",
+    x = "Day of Week",
+    y = "Hour of Day"
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = "none")
+
+```
+
+
+### Top 10 Aisles by Number of Orders
 
 ```{r}
 
 top10_aisles |>
   mutate(aisle = reorder(aisle, orders)) |>
   
-  ggplot(aes(x = orders, y = aisle)) +
-  
-  geom_col(fill = "steelblue") +
+  ggplot(aes(x = orders, y = aisle, fill = orders)) +
+    geom_col(fill = "#2c7fb8") + 
   labs(
-    title = "Top 10 Aisles by Number of Orders",
     x = "Number of Orders",
     y = "Aisle"
   ) +
-  theme_bw()
+  theme_bw() +
+    theme(legend.position = "none")
 
 ```
 
-Column {data-width=350}
------------------------------------------------------------------------
 
-### Chart B
-
-```{r}
-
-
-
-
-
-```
-
-### Chart C
-
-```{r}
-
-
-
-
-```
