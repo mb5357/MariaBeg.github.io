@@ -1,4 +1,4 @@
-name: "Yay internet!"
+name: ""
 output_dir: "."
 navbar:
   title: "Home"
@@ -8,7 +8,7 @@ navbar:
     - text: "Flexdashboard"
       href: dashboard.html
     - icon: fa-envelope fa-lg
-      href: "mailto:beg.maria@gmail.com"
+      href: "mailto:mb5357@cumc.columbia.edu"
     - icon: fa-github fa-lg
       href: "https://github.com/mb5357/"
     - icon: fa-linkedin
