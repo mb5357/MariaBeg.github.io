@@ -1,5 +1,5 @@
 ---
-title: "Dashboard"
+title: "Instacart FlexDashboard"
 output: 
   flexdashboard::flex_dashboard:
     orientation: columns
@@ -20,37 +20,35 @@ data("instacart")
 
 ```{r, message=FALSE}
 
-
+# reduce to order-level to keep sizes manageable for interactive rendering
 orders_unique <- instacart |>
   distinct(order_id, order_dow, order_hour_of_day)
 
+
+# aggregated heatmap data (weekday x hour)
 weekday_names <- c(
-  "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+  "Sun", "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat"
 )
 
 orders_unique <- orders_unique |>
   mutate(weekday = factor(weekday_names[order_dow + 1], 
                           levels = weekday_names))
 
-
-
 orders_heat <- orders_unique |>
   group_by(weekday, order_hour_of_day) |>
   summarise(total_orders = n(), .groups = "drop")
 
 
-
+# top aisles
 aisle_counts <- instacart |>
   count(aisle, 
         name = "orders", sort = TRUE)
 
 total_aisles <- nrow(aisle_counts) 
 
-top10_aisles <- aisle_counts |>
-  slice_head(n = 10) |>
-  
-  mutate(total_aisles = total_aisles) |>
-  relocate(total_aisles, .before = aisle)
+top5_aisles <- aisle_counts |>
+  slice_head(n = 5) |>
+  mutate(aisle = fct_reorder(aisle, orders))
 
 
 ```
@@ -62,26 +60,27 @@ Column {data-width=650}
 
 
 ### Heatmap of Orders by Hour and Day
-
 ```{r}
 
-ggplot(orders_heat, aes(x = order_hour_of_day, 
-                        y = weekday, 
-                        fill = total_orders)) +
+heat_wide <- orders_heat |> 
+  pivot_wider(names_from = order_hour_of_day, 
+              values_from = total_orders, 
+              values_fill = 0) |> 
+   arrange(match(weekday, weekday_names)) 
+
+z_mat <- heat_wide |> 
+  select(-weekday) |> 
+  as.matrix() 
+
+plot_ly(x = colnames(z_mat) |> 
+            as.numeric(), 
+        y = heat_wide$weekday, 
+        z = z_mat, 
+        type = "heatmap", 
+        colors = "viridis")|>
   
-  geom_tile(color = "white") +
-  scale_fill_viridis_c(option = "cividis") +
-  
-  labs(
-    x = "Hour of Day",
-    y = "Day of Week",
-    fill = "Orders"
-  ) +
-  theme_bw() +
-  theme(
-    legend.position = "bottom",
-    legend.key.width = unit(2, "cm"),
-  )
+layout(xaxis = list(title = "Hour of Day"), 
+       yaxis = list(title = "Day of Week"))
 
 ```
 
@@ -94,38 +93,34 @@ Column {data-width=350}
 
 ```{r}
 
-ggplot(orders_unique, aes(x = weekday, 
-                          y = order_hour_of_day, 
-                          fill = weekday)) +
-  geom_boxplot() +  
-  scale_fill_viridis_d(option = "cividis") +   
-  labs(
-    title = "",
-    x = "Day of Week",
-    y = "Hour of Day"
-  ) +
-  theme_bw() +
-  theme(
-    legend.position = "none")
+
+plot_ly(data = orders_unique,
+           x = ~ weekday,
+           y = ~ order_hour_of_day,
+       color = ~ weekday,
+        type = "box",
+      colors = "viridis") |>
+layout(yaxis = list(title = "Hour of Day"), 
+       xaxis = list(title = "Day of Week"), 
+       showlegend = FALSE)
 
 ```
 
 
-### Top 10 Aisles by Number of Orders
+### Top 5 Aisles by Number of Orders
 
 ```{r}
 
-top10_aisles |>
-  mutate(aisle = reorder(aisle, orders)) |>
-  
-  ggplot(aes(x = orders, y = aisle, fill = orders)) +
-    geom_col(fill = "#2c7fb8") + 
-  labs(
-    x = "Number of Orders",
-    y = "Aisle"
-  ) +
-  theme_bw() +
-    theme(legend.position = "none")
+
+plot_ly(data = top5_aisles,
+           x = ~ orders,
+           y = ~ aisle,
+        type = "bar",
+       color = ~ aisle,
+      colors = "viridis") |>
+layout(xaxis = list(title = "Aisle"), 
+       yaxis = list(title = "Number of Orders"), 
+       showlegend = FALSE)
 
 ```
 

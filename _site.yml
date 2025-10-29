@@ -5,14 +5,14 @@ navbar:
   right:
     - text: "About"
       href: about.html
-    - text: "Instacart Flexdashboard"
+    - text: "Flexdashboard"
       href: dashboard.html
     - icon: fa-envelope fa-lg
-      href: mailto:<beg.maria@gmail.com>
+      href: "mailto:beg.maria@gmail.com"
     - icon: fa-github fa-lg
-      href: http://github.com/mb5357/
+      href: "https://github.com/mb5357/"
     - icon: fa-linkedin
-      href: https://www.linkedin.com/in/maria-beg-0661051a0/
+      href: "https://www.linkedin.com/in/maria-beg-0661051a0/"
 output:
   html_document:
       theme: flatly

@@ -6,23 +6,26 @@ output:
     toc_float: true
 ---
 
-### Hi!
+### Hi there!
 
-I'm Maria and welcome to my first website!
- 
+I'm Maria, a second-year MPH student using data analysis and R to tackle public health challenges. Explore my site to see projects, dashboards, and outputs from my Data Science class.
+
+### What You’ll Find Here
+
+- **Interactive Dashboards:** Explore data visualizations I built in R and flexdashboard.  
+- **Projects & Code:** Check out my GitHub repositories to see the code behind my analyses.  
+- **About Me:** My academic background and relevant experience.
+
+### Featured Project
+
+**Grocery Order Dashboard** — an interactive analysis of Instacart data showing order patterns, popular aisles, and order times.  
+[Explore the Dashboard](dashboard.html)
+
+
+### Connect with Me
+
+- [GitHub](http://github.com/mb5357/)  
+- [LinkedIn](https://www.linkedin.com/in/maria-beg-0661051a0/)  
+
+
 ![](https://media1.tenor.com/m/SpXWQo0Mq7EAAAAd/welcome-michael-scott.gif)
-
-### Who am I?
-
-I'm a second-year MPH student and this is a cool way of showing what I learned in my Data Science class. 
-
-If you wanna know more about me or check out some of my work, tinker around the website and you'll find out! 
-
-
-[About me](about.html)
-
-[Flexdashboard](dashboard.html)
-
-[Github](http://github.com/mb5357/)
-
-[Linkedin](https://www.linkedin.com/in/maria-beg-0661051a0/)
